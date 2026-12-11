@@ -20,7 +20,7 @@ namespace GR50322.UI.Middleware
             var code = httpContext.Response.StatusCode;
             var temp = code / 100; // Получаем первую цифру (2, 3, 4, 5)
 
-            // Если код не 2XX (то есть не 200 OK)
+            // Если код не 2XX
             if (temp != 2)
             {
                 Log.Information($"---> request {httpContext.Request.Path} returns {code}");

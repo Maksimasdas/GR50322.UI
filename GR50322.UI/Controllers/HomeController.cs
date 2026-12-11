@@ -11,8 +11,6 @@ namespace GR50322.UI.Controllers
         public IActionResult Index()
         {
             ViewData["text"] = "Лабораторная работа №2";
-            //или второй вариант
-            //ViewBag.text = "Лабораторная работа №2";
 
             var listData = new List<ListDemo>
             {
