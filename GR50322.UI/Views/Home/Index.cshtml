@@ -1,0 +1,134 @@
+﻿@* @{
+    Layout = null;
+}     *@
+
+@{ 
+    ViewBag.Title = "Index"; 
+}
+
+@model SelectList
+
+<h1>@ViewData["text"]</h1>
+
+   
+      @*   <h1 class="h2">Лабораторная работа 1</h1> *@
+
+        <h2 class="h4">Список</h2>
+
+        <ol type="A">
+            <li>элемент 1 списка</li>
+            <li>элемент 2 списка</li>
+        </ol>
+
+        <hr />
+
+        <h2 class="h4">Форма</h2>
+
+        <form method=@* "get" *@"post">
+            <!-- Чекбоксы -->
+            <div class="row mb-3">
+                <div class="col-sm-10 offset-sm-2">
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="check1"
+                               name="check1"
+                               value="true">
+                        <label class="form-check-label" for="check1">
+                            Чек-бокс 1
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="check2"
+                               name="check2"
+                               value="true">
+                        <label class="form-check-label" for="check2">
+                            Чек-бокс 2
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Радиокнопки в виде переключателей -->
+            <div class="row mb-3">
+                <div class="col-sm-10 offset-sm-2">
+                    <div class="form-check form-switch form-check-inline">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="radioGroup"
+                               id="radio1"
+                               value="1"
+                               checked>
+                        <label class="form-check-label" for="radio1">
+                            Радио-1
+                        </label>
+                    </div>
+
+                    <div class="form-check form-switch form-check-inline">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="radioGroup"
+                               id="radio2"
+                               value="2">
+                        <label class="form-check-label" for="radio2">
+                            Радио-2
+                        </label>
+                    </div>
+
+                    <div class="form-check form-switch form-check-inline">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="radioGroup"
+                               id="radio3"
+                               value="3">
+                        <label class="form-check-label" for="radio3">
+                            Радио-3
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Логин -->
+            <div class="row mb-3">
+                <label for="login" class="col-sm-2 col-form-label">
+                    Логин:
+                </label>
+                <div class="col-sm-4">
+                    <input type="text"
+                           class="form-control"
+                           id="login"
+                           name="login"
+                           placeholder="Введите имя">
+                </div>
+            </div>
+
+            <!-- Пароль -->
+            <div class="row mb-3">
+                <label for="password" class="col-sm-2 col-form-label">
+                    Пароль:
+                </label>
+                <div class="col-sm-4">
+                    <input type="password"
+                           class="form-control"
+                           id="password"
+                           name="password"
+                           placeholder="Введите пароль">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-info text-white">
+                Отправить
+            </button>
+        </form>
+   
+	<br />
+    <select name ="sel" asp-items="@Model "> </select>
+
+
+
+
+
+	

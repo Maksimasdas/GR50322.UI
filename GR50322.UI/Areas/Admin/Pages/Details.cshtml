@@ -1,0 +1,33 @@
+﻿@page
+@model GR50322.UI.Areas.Admin.Pages.DetailsModel
+@{
+    ViewData["Title"] = "Подробности";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Подробности о блюде</h1>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Название</dt>
+        <dd class="col-sm-10">@Model.Dish.Name</dd>
+
+        <dt class="col-sm-2">Описание</dt>
+        <dd class="col-sm-10">@Model.Dish.Description</dd>
+
+        <dt class="col-sm-2">Калории</dt>
+        <dd class="col-sm-10">@Model.Dish.Calories</dd>
+
+        <dt class="col-sm-2">Категория</dt>
+        <dd class="col-sm-10">@Model.Dish.Category?.Name</dd>
+
+        <dt class="col-sm-2">Изображение</dt>
+        <dd class="col-sm-10">
+            <img src="@Model.Dish.Image" width="300" alt="No image" />
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Dish.Id" class="btn btn-success">Редактировать</a> |
+    <a asp-page="./Index">Вернуться к списку</a>
+</div>

@@ -1,0 +1,42 @@
+﻿@using System.Security.Claims;
+@using GR50322.UI.Data
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (User.Identity.IsAuthenticated)
+{
+    <!-- Блок с корзиной -->
+    @await Component.InvokeAsync("Cart")
+
+    <div class="btn-group ms-4 nav-color">
+        <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+            @(User.Claims.FirstOrDefault(c => c.Type.Equals("Name", StringComparison.OrdinalIgnoreCase))?.Value ?? User.Identity?.Name)
+
+            <!-- Добавлен ?t=@DateTime.Now.Ticks для сброса кэша -->
+            <img src="@Url.Action("GetAvatar", "Image")?t=@DateTime.Now.Ticks" width="20" alt="User" class="rounded nav-color" />
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+            <li>
+                <span class="dropdown-item-text">
+                    <!-- Добавлен ?t=@DateTime.Now.Ticks для сброса кэша -->
+                    <img src="@Url.Action("GetAvatar", "Image")?t=@DateTime.Now.Ticks" width="50" alt="User" class="rounded" />
+                    @User.Identity?.Name!
+                </span>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <form id="logoutForm" class="form-inline" asp-area="Identity" asp-route-returnurl="/" asp-page="/Account/Logout">
+                    <button id="logout" type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+}
+else
+{
+    <div class="navbar-nav ms-auto">
+        <a asp-area="Identity" asp-page="/Account/Login" class="nav-item nav-link text-light">Login</a>
+        <a asp-area="Identity" asp-page="/Account/Register" class="nav-item nav-link text-light ms-2">Register</a>
+    </div>
+}

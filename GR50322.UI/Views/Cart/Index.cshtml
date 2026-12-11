@@ -1,0 +1,42 @@
+﻿@using GR50322.UI.Domain.Models
+@model Dictionary<int, CartItem>
+@{
+    ViewData["Title"] = "Корзина";
+}
+
+<h2 class="m-2">Ваша корзина:</h2>
+
+@if (Model == null || Model.Count == 0)
+{
+    <h3 class="m-2">Корзина пуста</h3>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Фото</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Количество</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><img src="@item.Value.Item.Image" width="100" /></td>
+                    <td>@item.Value.Item.Name</td>
+                    <td>@item.Value.Item.Description</td>
+                    <td>@item.Value.Qty</td>
+                    <td>
+                        <a class="btn btn-danger" asp-action="Remove" asp-controller="cart" asp-route-id="@item.Value.Item.Id">
+                            <i class="fa-solid fa-trash"></i> Удалить
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

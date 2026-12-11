@@ -1,0 +1,77 @@
+﻿@page
+@model GR50322.UI.Areas.Admin.Pages.IndexModel
+@{
+    ViewData["Title"] = "Администрирование";
+}
+
+<h1>Блюда</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i> Создать новое
+    </a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Калории</th>
+            <th>Изображение</th>
+            <th>Категория</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Dish)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.Calories</td>
+                <td>
+                    <img src="@item.Image" width="100" alt="No image" />
+                </td>
+                <td>@item.Category?.Name</td>
+                <td>
+                    <a asp-page="/Edit" asp-route-id="@item.Id" class="btn btn-success btn-sm">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                    </a>
+                    <a asp-page="/Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">
+                        <i class="fa-solid fa-circle-info"></i> Details
+                    </a>
+                    <a asp-page="/Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                        <i class="fa-regular fa-trash-can"></i> Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- Пейджер -->
+<div class="row mt-4">
+    @{
+        var pager = new GR50322.UI.TagHelpers.PagerTagHelper();
+        pager.PageCurrent = Model.CurrentPage;
+        pager.PageTotal = Model.TotalPages;
+        pager.Action = "Index";
+        pager.Controller = "Admin"; // Контроллер не важен, мы используем Razor Pages
+        pager.Category = null;
+        pager.ViewContext = ViewContext;
+
+        var tagHelperContext = new Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext(
+            new Microsoft.AspNetCore.Razor.TagHelpers.TagHelperAttributeList(),
+            new Dictionary<object, object>(),
+            "pager"
+        );
+        var tagHelperOutput = new Microsoft.AspNetCore.Razor.TagHelpers.TagHelperOutput(
+            "pager",
+            new Microsoft.AspNetCore.Razor.TagHelpers.TagHelperAttributeList(),
+            (useCachedResult, encoder) => Task.FromResult<Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContent>(new Microsoft.AspNetCore.Razor.TagHelpers.DefaultTagHelperContent())
+        );
+
+        pager.Process(tagHelperContext, tagHelperOutput);
+        @tagHelperOutput.Content
+    }
+</div>

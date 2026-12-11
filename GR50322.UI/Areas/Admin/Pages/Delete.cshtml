@@ -1,0 +1,20 @@
+﻿@page
+@model GR50322.UI.Areas.Admin.Pages.DeleteModel
+@{
+    ViewData["Title"] = "Удалить блюдо";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Удалить блюдо</h1>
+<h3>Вы уверены, что хотите удалить это?</h3>
+<div>
+    <h4>@Model.Dish.Name</h4>
+    <p>@Model.Dish.Description</p>
+    <p>Калории: @Model.Dish.Calories</p>
+    
+    <form method="post">
+        <input type="hidden" asp-for="Dish.Id" />
+        <input type="submit" value="Удалить" class="btn btn-danger" /> |
+        <a asp-page="./Index">Отмена</a>
+    </form>
+</div>

@@ -1,0 +1,33 @@
+﻿@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+
+@{ 
+    var controller = ViewContext.RouteData.Values["controller"]? 
+.ToString()? 
+.ToLower()  
+?? String.Empty; 
+
+    var area = ViewContext.RouteData.Values["area"]? 
+.ToString()? 
+.ToLower()  
+?? String.Empty; 
+ 
+} 
+
+<a class="navbar-brand" href="#">WebLabsV03</a>
+<div class="navbar-nav">
+
+    <!-- Лаб.2 Использование Tag-helpers для формирования адресов ссылок (размер букв значения не имеет)-->
+    <a class="nav-item nav-link @(controller=="home"?"active":"")"  @* Лаб.2 Неявное выражение *@
+                                    @* href="#" *@ asp-controller="home" asp-action="index">Лб 1</a>
+    
+    <a class="nav-item nav-link @(controller=="product"?"active":"")" 
+                                    @* href="#" *@ asp-controller="product" asp-action="index">Каталог</a>
+    
+    <!-- Проверка политики admin для скрытия ссылки от обычных пользователей -->
+    @if ((await AuthorizationService.AuthorizeAsync(User, "admin")).Succeeded)
+    {
+        <a class="nav-item nav-link @(area=="admin"?"active":"")" 
+                                    @* href="#" *@ asp-area="admin" asp-page="/index">Администрирование</a>
+    }
+</div>

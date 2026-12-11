@@ -1,0 +1,30 @@
+header,
+footer {
+    background-color: rgb(var(--bs-dark-rgb, 33, 37, 41));
+}
+
+    header .container,
+    /*footer .container*/ {
+        min-height: 80px;
+        display: flex;
+        justify-content: center; /* По горизонтали */
+        align-items: center; /* По вертикали */
+    }
+
+.nav-color {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/*main.container {
+    min-height: 80px;
+    display: flex;
+    justify-content: center;*/ /* По горизонтали */
+/*align-items: center;*/ /* По вертикали */
+/*}*/
+
+/* Фиксируем высоту картинок в карточках */
+.card-img-top {
+    width: 100%;
+    height: 250px; /* можно поменять на 200px или 300px */
+    object-fit: cover; /* Картинка обрезается, сохраняя пропорции, заполняя всю область */
+}
