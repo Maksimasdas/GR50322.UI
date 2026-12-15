@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="GR50322.API/GR50322.API.csproj" Id="3a0dfd1f-5d9f-46ad-91f4-94995d28df1f" />
+  <Project Path="GR50322.Blazor/GR50322.Blazor.csproj" Id="38a9a9e8-76c5-4e3a-bfbb-edd98d2565af" />
   <Project Path="GR50322.Tests/GR50322.Tests.csproj" Id="8b218d8c-8655-4da3-8b86-8db66770b036" />
   <Project Path="GR50322.UI.Domain/GR50322.UI.Domain.csproj" Id="e2911740-30dd-4233-935a-9c1db3c0eb8b" />
   <Project Path="GR50322.UI/GR50322.UI.csproj" />

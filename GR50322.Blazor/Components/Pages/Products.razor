@@ -1,0 +1,29 @@
+﻿@page "/products"
+@rendermode InteractiveServer
+@using GR50322.Blazor.Services
+@using GR50322.UI.Domain.Entities
+@using GR50322.Blazor.Components.ProductComponents
+
+<CascadingValue Value="ProductService">
+    <DishesList DishSelected="ShowDetails" />
+    <Pager />
+</CascadingValue>
+
+<DishDetails Dish="SelectedDish" />
+
+@code {
+    [Inject]
+    public IProductService<Dish> ProductService { get; set; } = default!;
+
+    public Dish? SelectedDish { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ProductService.GetProducts();
+    }
+
+    void ShowDetails(int id)
+    {
+        SelectedDish = ProductService.Products.FirstOrDefault(d => d.Id == id);
+    }
+}
